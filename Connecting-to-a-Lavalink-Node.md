@@ -30,5 +30,4 @@ waiter.setServerAndTryConnect(token, endpoint) // set token and endpoint FROM VO
 
 It's important that when waiting for your events, you keep track of an `EventWaiter` for each Guild your bot streams audio to (create when connect, possibly remove later? up to you, this part isnt necessary). Another thing that you must take from this is that LavaClient **still relies on you sending an OP 4 Voice State Update to Discord first, and relies on you rate limiting.**
 
-At of v1.2, you cannot be notified of when an EventWaiter connects which is something that will be fixed later.
-Once connected though, you can then use LavaClient properly.
+You can also specify a callback in the overloads of the static `from` method as of v1.3 which allows you to run follow-up code right after the `EventWaiter` sends a `voiceUpdate` event to Lavalink. This means code used in the callback preserves the right order without blocking threads due to synchronization.
