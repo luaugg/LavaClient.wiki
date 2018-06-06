@@ -1,5 +1,3 @@
-## Initializing a WebSocket
-
 LavaClient allows users to "initialize" or "set-up" a raw `WebSocket` instance before a connection is made with it, allowing socket listeners, timeouts, extra headers, etc. to be added. This was made to allow extra debugging or raw listening.
 
 The `SocketInitializer` class is a "functional interface", meaning it only has one method you can override, and you can replace bulky instantiation with much cleaner lambda syntax. The method to override inside it looks like:
