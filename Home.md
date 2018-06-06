@@ -1,5 +1,3 @@
-## Welcome
-
 Welcome to the LavaClient Wiki! You've probably already read the introduction, but if not [here it is](https://github.com/SamOphis/LavaClient). This Wiki is designed to build upon pre-established basic knowledge of LavaClient, allowing you to take full advantage of all the new features I don't already introduce. As a result, **a requirement before reading many pages here is some experience with LavaClient**, whether that be on your own or through reading documentation/guides.
 
 ## Confusion with Lavalink v2 and v3
