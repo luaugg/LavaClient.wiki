@@ -11,7 +11,7 @@ This means that when specifying an initializer, you take an already-provided `We
 To actually add the `SocketInitializer`, you have to specify it in a `AudioNodeEntryBuilder`, specifically with the method `setSocketInitializer`. So, if I was making a normal `AudioNodeEntry` with a `SocketInitializer` allowing me to print out any text message sent from the node to the client, I could do this for example:
 
 ```java
-LavaClient client = new LavaClientBuilder(true)
+LavaClient client = new LavaClientBuilder()
         .setShardCount(1)
         .setUserId(some_user_id)
         .build();
