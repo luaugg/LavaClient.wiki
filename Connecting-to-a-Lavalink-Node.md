@@ -20,7 +20,7 @@ It has three methods:
 The last one (`tryConnect`) is very dangerous to use. It sends a voice update regardless of current state, meaning information could easily be missing. In all cases, users only need to use the first two.
 
 ```java
-EventWaiter waiter = EventWaiter.from(guild_id); // creates an eventwaiter using the node with the least load
+EventWaiter waiter = EventWaiter.from(client, guild_id); // creates an eventwaiter using the node with the least load
 waiter.setSessionIdAndTryConnect(session_id); // set session id from voice_state_update IF USER_ID MATCHES
 waiter.setServerAndTryConnect(token, endpoint) // set token and endpoint FROM VOICE SERVER UPDATE
 
