@@ -24,12 +24,12 @@ init: # ?
 global: # ?
   restPort: 2333 # ?
   wsPort: 80 # ?
-  shards: 1
+  shardCount: 1
   userId: some_id
   password: youshallnotpass # ?
 
 nodes: # ?
-  - node1:
+  - node1: # ?
     serverAddress: localhost
     password: youshallnotpass # ?
     restPort: 2333 # ?
