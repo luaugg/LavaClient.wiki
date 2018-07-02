@@ -36,10 +36,6 @@ nodes: # ?
     wsPort: 80 # ?
 ```
 
-```java
-
-```
-
 > Note: Since entries cannot be edited after creation (without casting to the internal `AudioNodeEntryImpl` class), it's better to add `AudioNode`s programmatically if you need to take advantage of `SocketInitializer`s or `SocketHandler`s.
 
 Another important thing to take from this is that even if you initialize a `LavaClientBuilder` with a `File`, `URL`, `String` or `byte[]`, you can still set things programmatically afterwards. The only exception to this rule as of July 2nd 2018 (`v2.4.2`) is with `AudioNodeEntry`s, which must be created either entirely, individually, from code or from a configuration source.
