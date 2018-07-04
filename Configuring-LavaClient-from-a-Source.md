@@ -17,7 +17,6 @@ Nested maps below (such as the `global` one) that are marked with a question mar
 
 ```yml
 init: # ?
-  overrideJson: true # ?
   expireWriteMs: 900000 # ?
   expireAccessMs: 1200000 # ?
 
