@@ -15,17 +15,19 @@ Now, while this is a safe, fast approach, it can get pretty messy real quick. So
 
 Nested maps below (such as the `global` one) that are marked with a question mark, yet have **not-null** fields (like `userId`) mean that you can either ignore the entire map or specify it as well as every not-null field.
 
+The `nodes` map relies on the `global` map, so to add nodes via a configuration source you must have a `global` map setup as well.
+
 ```yml
-init: # ?
+global: # ?
   expireWriteMs: 900000 # ?
   expireAccessMs: 1200000 # ?
-
-global: # ?
   restPort: 2333 # ?
   wsPort: 80 # ?
   shardCount: 1
   userId: some_id
   password: youshallnotpass # ?
+  baseInterval: 0 # ?
+  maxInterval: 15 # ?
 
 nodes: # ?
   - node1: # ?
@@ -33,6 +35,8 @@ nodes: # ?
     password: youshallnotpass # ?
     restPort: 2333 # ?
     wsPort: 80 # ?
+    baseInterval: 0 # ?
+    maxInterval # ?
 ```
 
 > Note: Since entries cannot be edited after creation (without casting to the internal `AudioNodeEntryImpl` class), it's better to add `AudioNode`s programmatically if you need to take advantage of `SocketInitializer`s or `SocketHandler`s.
