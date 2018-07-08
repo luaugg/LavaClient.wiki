@@ -1,4 +1,4 @@
-LavaClient is a pretty easy library to use. It's documented, has guides, etc. however one big concern is that it's abstract. This means that there is no built-in support for [JDA](https://github.com/DV8FromTheWorld/JDA), [Discord4J](https://github.com/austinv11/Discord4J] or any other Java Discord API Library.
+LavaClient is a pretty easy library to use. It's documented, has guides, etc. however one big concern is that it's abstract. This means that there is no built-in support for [JDA](https://github.com/DV8FromTheWorld/JDA), [Discord4J](https://github.com/austinv11/Discord4J) or any other Java Discord API Library.
 
 For JDA, you can use the [LavaClient-JDA](https://github.com/SamOphis/LavaClient-JDA) project which takes away the pain of implementing LavaClient yourself with JDA. However, for people who don't use JDA, or JDA users who don't want to use that project, there are a couple things you *must* do to use LavaClient safely:
 
