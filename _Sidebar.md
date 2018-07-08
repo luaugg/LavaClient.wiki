@@ -6,4 +6,4 @@
   * [Configuring the Connection](https://github.com/SamOphis/LavaClient/wiki/Configuring-a-WebSocket)
   * [Connection Properties](https://github.com/SamOphis/LavaClient/wiki/Connection-Properties)
 * **Using LavaClient**
-  * [Connecting to a Lavalink Node](https://github.com/SamOphis/LavaClient/wiki/Connecting-to-a-Lavalink-Node)
+  * [Connecting to a Node](https://github.com/SamOphis/LavaClient/wiki/Connecting-to-a-Lavalink-Node)
