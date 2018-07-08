@@ -7,3 +7,4 @@
   * [Connection Properties](https://github.com/SamOphis/LavaClient/wiki/Connection-Properties)
 * **Using LavaClient**
   * [Connecting to a Node](https://github.com/SamOphis/LavaClient/wiki/Connecting-to-a-Lavalink-Node)
+  * [Resetting Connections](https://github.com/SamOphis/LavaClient/wiki/Resetting-Connections)
