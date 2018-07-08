@@ -1,23 +1,36 @@
-When creating an `AudioNode`, the normal way to do so is through an `AudioNodeEntryBuilder`, which builds an `AudioNodeEntry`, which is then used to create an actual `AudioNode`. LavaClient was designed for ease of use in mind. You might have noticed that in all the examples simply setting the address to `localhost` is enough to get a connection to a node running.
+When running Lavalink Server, you can choose the properties you want to run it with. Some of these properties as well as things like the address of the node are needed to connect properly to Lavalink, however it gets pretty tiresome having to repeatedly, explicitly configure LavaClient to use certain properties, so by default LavaClient has hardcoded, default "placeholder" values that match the default ones in the Lavalink Server Configuration File.
 
-The way LavaClient handles this is that it has placeholder values. In the `LavaClient` interface you have the following six, hard-coded-into-the-library, constant values:
+While it is ***strongly recommended*** to change your configuration values for extra security and better practice, in some cases where you just want to test certain stuff on `localhost`, for example, the placeholder values come in great handy.
+In LavaClient, the general "order of precedence" for hardcoded values goes as follows:
 
-* `REST_PORT_DEFAULT`            = `2333`
-* `WS_PORT_DEFAULT`              = `80`
-* `PASSWORD_DEFAULT`             = `"youshallnotpass"`
-* `DEFAULT_CACHE_EXPIRE_WRITE`   = `1200000`
-* `DEFAULT_CACHE_EXPIRE_ACCESS`  = `900000`
-* `VERSION_THREE_ENABLED`        = `false`
+* LavaClient's Hardcoded Values
+  * `LavaClient` Getters return hardcoded OR custom ones if provided in the `LavaClientBuilder`
+* `AudioNode`s take some properties, such as the password, from the `LavaClient` instance
+  * `AudioNodeEntry` Getters return the values from the `LavaClient` OR custom ones if provided in the `AudioNodeEntryBuilder`
 
-The first three are the important ones. They match the default server credentials in the Lavalink Server `application.yml` configuration. These values are the ones specified automatically in the examples, which is what makes the process of adding nodes so simple. However, LavaClient also allows you to set the default placeholder values as well as setting the values for specific nodes.
+Placeholders are preserved even when initializing the `LavaClientBuilder` from a configuration source, such as a file.
+<br>Check out the [Wiki Article on Configuration via a Source here.](https://github.com/SamOphis/LavaClient/wiki/Configuring-LavaClient-from-a-Source)
 
-In the `LavaClientBuilder`, you can use methods like `setGlobalWebSocketPort` to change what LavaClient should default to (the equivalent of changing `WS_PORT_DEFAULT` if it was not a constant). Doing this means that any nodes added to a `LavaClient` instance will use the values you personally specified if they don't already have their own, and they'll use the hard-coded defaults if you don't manually specify any.
+List of all Hardcoded Values in LavaClient:
 
-Similarly, in the `AudioNodeEntryBuilder`, you can use the `setWebSocketPort` method to change what port LavaClient will use to connect to that specific node. 
+| Constant Name | Getter | Type | Value |
+|---------------|--------|------|-------|
+| `DEFAULT_REST_PORT` | `getGlobalRestPort()` | `int` | 2333 |
+| `DEFAULT_WS_PORT` | `getGlobalWebSocketPort()` | `int` | 80 |
+| `DEFAULT_PASSWORD` | `getGlobalServerPassword()` | `String` | youshallnotpass |
+| `DEFAULT_CACHE_EXPIRE_WRITE` | `getCacheExpireAfterWriteMs()` | `long` | 1200000 |
+| `DEFAULT_CACHE_EXPIRE_ACCESS` | `getCacheExpireAfterAccessMs()` | `long` | 900000 |
+| `DEFAULT_BASE_INTERVAL` | `getGlobalBaseReconnectInterval()` | `long` | 0 |
+| `DEFAULT_MAX_INTERVAL` | `getGlobalMaximumReconnectInterval()` | `long` | 15 |
+| `DEFAULT_INTERVAL_UNIT` | `getGlobalIntervalTimeUnit()` | `TimeUnit` | `TimeUnit.SECONDS` |
+| `DEFAULT_INTERVAL_EXPANDER` | `getGlobalIntervalExpander()` | `ReconnectIntervalFunction` | `2^n`* |
 
-The order of values LavaClient uses:
+* In code: `(node, old) -> (long) Math.pow(2, old)` (where `node` is the `AudioNode` and `old` (n) is the amount of reconnect attempts).
 
-`AudioNodeEntryBuilder` values -> `LavaClientBuilder` values -> LavaClient hard-coded values.
+# Setting Properties
+First off, good choice on turning away from the default values.
+<br>There are two types of properties that can be set, and the majority of either can be set both via configuration sources or programmatically. The first type are those that are set through the `LavaClientBuilder`, and the others are on instances of the `AudioNodeEntry` class, which can be set through the `AudioNodeEntryBuilder`.
 
-That's how you set the connection properties in LavaClient.
+Most of the properties for instances of the `AudioNodeEntry` class, when set through a configuration source, have to be included as part of the same configuration source that configures the `LavaClient`. In summary, to set those properties through a source, you have to feed the source into a `LavaClientBuilder`. The AudioNodeEntry properties are setup under the `nodes` section and rely on values from the `global` section, but this reliance should be fixed in future versions of LavaClient.
 
+Another limitation of setting `AudioNodeEntry` properties and even the newer properties from v3.0.0 is that things that are programmatic (such as the `ReconnectIntervalFunction` expander, and the `TimeUnit`, as well as setting a `WebSocketFactory` or a `SocketInitializer`) cannot be represented in YAML. As a result, if you need to use those properties, it's better to add them programmatically.
