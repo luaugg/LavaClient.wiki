@@ -9,7 +9,7 @@ You can specify four useful properties related to reconnect intervals (the time 
 | Interval Time Unit | `TimeUnit` | `TimeUnit.SECONDS` | No |
 | Interval Expander | `ReconnectIntervalFunction` | `2^n`* | No |
 
-&ast; `2^n` refers to the code `(node, old) -> (long) Math.pow(2, old)`, where `n` = `old` = number of reconnect attempts at that point.
+&ast; `2^n` refers to the code `(node, old) -> (long) Math.pow(2, node.getReconnectAttempts())`, where `n` = number of reconnect attempts at that point.
 
 * Base Interval = The interval to start off from, the default value, etc.
 * Maximum Interval = The maximum value the interval can be.
