@@ -25,7 +25,7 @@ List of all Hardcoded Values in LavaClient:
 | `DEFAULT_INTERVAL_UNIT` | `getGlobalIntervalTimeUnit()` | `TimeUnit` | `TimeUnit.SECONDS` |
 | `DEFAULT_INTERVAL_EXPANDER` | `getGlobalIntervalExpander()` | `ReconnectIntervalFunction` | `2^n`* |
 
-* In code: `(node, old) -> (long) Math.pow(2, old)` (where `node` is the `AudioNode` and `old` (n) is the amount of reconnect attempts).
+* In code: `(node, old) -> (long) Math.pow(2, node.getReconnectAttempts())` (where `node` is the `AudioNode` and `n` is the amount of reconnect attempts).
 
 # Setting Properties
 First off, good choice on turning away from the default values.
